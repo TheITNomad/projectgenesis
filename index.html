@@ -1,1025 +1,1711 @@
+
 <!DOCTYPE html>
 <html lang="en">
 <head>
+
 <meta charset="UTF-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-<title>ROOT ACCESS — Delta Force Mobile Esports</title>
-<meta name="description" content="ROOT ACCESS is home to IT NÖMÄD, an IT professional with 25 years of experience on a mission to become the best sniper in Delta Force Mobile. Precision, technology, dedication, and the pursuit of excellence." />
-<link rel="preconnect" href="https://fonts.googleapis.com" />
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-<link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400;600;700;900&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet" />
+
+<title>ROOT ACCESS | IT NÖMÄD — The Sniper Journey</title>
+
+<meta name="description" content="ROOT ACCESS is home to IT NÖMÄD, an IT professional with 25 years of experience on a mission to become the best sniper in Delta Force Mobile. Less noise. More precision." />
+
+<meta name="theme-color" content="#050a0f" />
+
 <link rel="icon" type="image/png" href="logo.png" />
 <link rel="apple-touch-icon" href="logo.png" />
 
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+
+<link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400;600;700;900&family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet" />
+
 <style>
-/* ============================================================
-CONFIGURATION — update these values as needed
-============================================================ */
+
+/* =========================================================
+   ROOTACCESS.GG
+   VERSION 1.0 — IT NÖMÄD
+   ========================================================= */
+
 :root {
---green:       #00FF87;
---green-dim:   #00cc6a;
---green-glow:  rgba(0,255,135,.18);
---void:        #050a0f;
---deep:        #080d14;
---panel:       #0d1520;
---circuit:     #1a2535;
---border:      #1e2d40;
---ice:         #e8f4ff;
---muted:       #7a9ab5;
---white:       #ffffff;
-
-/* LINKS — swap these to go live */
---link-discord:   https://discord.gg/Y8rEhMYgBG;
---link-youtube:   https://youtube.com/@theitnomad;
---link-tiktok:    https://tiktok.com/@theitnomad;
---link-twitter:   https://x.com/theitnomad;
---link-store:     https://store.rootaccess.gg;
-
-/* YouTube embed ID — replace PLACEHOLDER with your video ID */
---yt-embed-id:    PLACEHOLDER;
+    --green: #00FF87;
+    --green-dim: #00cc6a;
+    --green-glow: rgba(0,255,135,.18);
+    --void: #050a0f;
+    --deep: #080d14;
+    --panel: #0d1520;
+    --border: #1e2d40;
+    --ice: #e8f4ff;
+    --muted: #8ba4ba;
+    --white: #ffffff;
 }
 
-*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
 
-html { scroll-behavior: smooth; }
+html {
+    scroll-behavior: smooth;
+    scroll-padding-top: 85px;
+}
 
 body {
-background: var(--void);
-color: var(--ice);
-font-family: 'Inter', sans-serif;
-font-size: 16px;
-line-height: 1.6;
-overflow-x: hidden;
+    background: var(--void);
+    color: var(--ice);
+    font-family: 'Inter', sans-serif;
+    line-height: 1.7;
+    overflow-x: hidden;
 }
 
-/* ── TYPOGRAPHY ──────────────────────────────────────────── */
-.orb { font-family: 'Orbitron', monospace; }
+h1, h2, h3 {
+    font-family: 'Orbitron', monospace;
+    letter-spacing: .04em;
+    line-height: 1.2;
+}
 
-h1,h2,h3 { font-family: 'Orbitron', monospace; letter-spacing: .04em; }
+a {
+    color: inherit;
+    text-decoration: none;
+}
 
-/* ── SCANLINE OVERLAY ────────────────────────────────────── */
+button {
+    font: inherit;
+}
+
+a:focus-visible,
+button:focus-visible {
+    outline: 2px solid var(--green);
+    outline-offset: 5px;
+}
+
+::selection {
+    background: var(--green);
+    color: var(--void);
+}
+
+/* SCANLINES */
+
 body::before {
-content: '';
-position: fixed; inset: 0;
-background: repeating-linear-gradient(
-0deg,
-transparent,
-transparent 2px,
-rgba(0,0,0,.08) 2px,
-rgba(0,0,0,.08) 4px
-);
-pointer-events: none;
-z-index: 9999;
+    content: '';
+    position: fixed;
+    inset: 0;
+    background: repeating-linear-gradient(
+        0deg,
+        transparent,
+        transparent 2px,
+        rgba(0,0,0,.07) 2px,
+        rgba(0,0,0,.07) 4px
+    );
+    pointer-events: none;
+    z-index: 9999;
 }
 
-/* ── NAVBAR ──────────────────────────────────────────────── */
+/* NAVIGATION */
+
 nav {
-position: fixed; top: 0; left: 0; right: 0;
-z-index: 100;
-display: flex; align-items: center; justify-content: space-between;
-padding: 0 clamp(1.5rem, 5vw, 4rem);
-height: 68px;
-background: rgba(5,10,15,.85);
-backdrop-filter: blur(12px);
-border-bottom: 1px solid var(--border);
+    position: fixed;
+    top: 0;
+    left: 0;
+    right: 0;
+    height: 74px;
+    z-index: 100;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 0 clamp(1.25rem, 5vw, 4rem);
+    background: rgba(5,10,15,.94);
+    backdrop-filter: blur(15px);
+    border-bottom: 1px solid var(--border);
 }
 
 .nav-logo {
-display: flex; align-items: center;
-text-decoration: none;
+    display: flex;
+    align-items: center;
+    gap: 12px;
 }
 
 .nav-logo img {
-height: 42px;
-width: auto;
-display: block;
-filter: drop-shadow(0 0 6px rgba(0,255,135,0.35));
-transition: filter .2s;
+    height: 44px;
+    width: auto;
+    filter: drop-shadow(0 0 8px var(--green-glow));
 }
 
-.nav-logo:hover img {
-filter: drop-shadow(0 0 12px rgba(0,255,135,0.65));
+.nav-brand {
+    font-family: 'Orbitron', monospace;
+    font-size: .85rem;
+    font-weight: 900;
+    letter-spacing: .12em;
 }
 
-.nav-logo span { display: none; }
+.nav-brand span {
+    color: var(--green);
+}
 
 .nav-links {
-display: flex; gap: 2rem; list-style: none;
+    display: flex;
+    align-items: center;
+    gap: 1.8rem;
+    list-style: none;
 }
 
 .nav-links a {
-font-family: 'Orbitron', monospace;
-font-size: .65rem;
-font-weight: 600;
-letter-spacing: .12em;
-color: var(--muted);
-text-decoration: none;
-text-transform: uppercase;
-transition: color .2s;
+    font-family: 'Orbitron', monospace;
+    font-size: .65rem;
+    font-weight: 600;
+    letter-spacing: .1em;
+    color: var(--muted);
+    text-transform: uppercase;
+    transition: color .2s;
 }
 
-.nav-links a:hover { color: var(--green); }
-
-.nav-cta {
-background: var(--green);
-color: var(--void) !important;
-padding: .45rem 1.1rem;
-border-radius: 2px;
-font-weight: 700 !important;
-color: var(--void);
+.nav-links a:hover {
+    color: var(--green);
 }
 
-.nav-cta:hover { background: var(--green-dim) !important; color: var(--void) !important; }
-
-.nav-mobile-toggle {
-display: none;
-background: none; border: none;
-cursor: pointer;
-flex-direction: column; gap: 5px;
+.nav-links .nav-store {
+    background: var(--green);
+    color: var(--void);
+    padding: .65rem 1.3rem;
+    font-weight: 900;
 }
 
-.nav-mobile-toggle span {
-display: block; width: 24px; height: 2px;
-background: var(--ice); transition: .3s;
+.nav-links .nav-store:hover {
+    background: var(--green-dim);
+    color: var(--void);
 }
 
-/* ── HERO ────────────────────────────────────────────────── */
+.mobile-toggle {
+    display: none;
+    background: none;
+    border: none;
+    cursor: pointer;
+    flex-direction: column;
+    gap: 5px;
+    padding: 8px;
+}
+
+.mobile-toggle span {
+    width: 25px;
+    height: 2px;
+    background: var(--green);
+}
+
+/* HERO */
+
 #hero {
-position: relative;
-min-height: 100vh;
-display: flex; align-items: center; justify-content: center;
-overflow: hidden;
-padding: 68px 2rem 4rem;
+    min-height: 100vh;
+    min-height: 100svh;
+    position: relative;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    overflow: hidden;
+    padding: 125px 1.5rem 85px;
 }
 
 .hero-grid {
-position: absolute; inset: 0;
-background-image:
-linear-gradient(rgba(0,255,135,.04) 1px, transparent 1px),
-linear-gradient(90deg, rgba(0,255,135,.04) 1px, transparent 1px);
-background-size: 48px 48px;
-animation: gridShift 20s linear infinite;
+    position: absolute;
+    inset: -50px;
+    background-image:
+        linear-gradient(rgba(0,255,135,.045) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(0,255,135,.045) 1px, transparent 1px);
+    background-size: 48px 48px;
+    animation: gridShift 20s linear infinite;
+    pointer-events: none;
 }
 
 @keyframes gridShift {
-0%   { transform: translate(0,0); }
-100% { transform: translate(48px,48px); }
+    from { transform: translate(0,0); }
+    to { transform: translate(48px,48px); }
 }
 
 .hero-vignette {
-position: absolute; inset: 0;
-background: radial-gradient(ellipse 80% 80% at 50% 50%, transparent 30%, var(--void) 100%);
-pointer-events: none;
+    position: absolute;
+    inset: 0;
+    background: radial-gradient(
+        ellipse at center,
+        transparent 15%,
+        var(--void) 90%
+    );
+    pointer-events: none;
 }
 
-.hero-corner {
-position: absolute;
-width: 80px; height: 80px;
-opacity: .5;
+.corner {
+    position: absolute;
+    width: 65px;
+    height: 65px;
+    opacity: .5;
+    pointer-events: none;
 }
 
-.hero-corner.tl { top: 80px; left: 24px; border-top: 2px solid var(--green); border-left: 2px solid var(--green); }
-.hero-corner.tr { top: 80px; right: 24px; border-top: 2px solid var(--green); border-right: 2px solid var(--green); }
-.hero-corner.bl { bottom: 24px; left: 24px; border-bottom: 2px solid var(--green); border-left: 2px solid var(--green); }
-.hero-corner.br { bottom: 24px; right: 24px; border-bottom: 2px solid var(--green); border-right: 2px solid var(--green); }
+.corner.tl {
+    top: 95px;
+    left: 24px;
+    border-top: 2px solid var(--green);
+    border-left: 2px solid var(--green);
+}
+
+.corner.tr {
+    top: 95px;
+    right: 24px;
+    border-top: 2px solid var(--green);
+    border-right: 2px solid var(--green);
+}
+
+.corner.bl {
+    bottom: 24px;
+    left: 24px;
+    border-bottom: 2px solid var(--green);
+    border-left: 2px solid var(--green);
+}
+
+.corner.br {
+    bottom: 24px;
+    right: 24px;
+    border-bottom: 2px solid var(--green);
+    border-right: 2px solid var(--green);
+}
 
 .hero-inner {
-position: relative; z-index: 2;
-text-align: center;
-max-width: 860px;
+    position: relative;
+    z-index: 2;
+    max-width: 1050px;
+    width: 100%;
 }
 
-.hero-eyebrow {
-font-family: 'Orbitron', monospace;
-font-size: .65rem;
-font-weight: 600;
-letter-spacing: .25em;
-color: var(--green);
-text-transform: uppercase;
-margin-bottom: 1.5rem;
-opacity: 0;
-animation: fadeUp .6s .2s forwards;
+.eyebrow {
+    font-family: 'Orbitron', monospace;
+    font-size: .7rem;
+    font-weight: 600;
+    letter-spacing: .22em;
+    color: var(--green);
+    text-transform: uppercase;
+    margin-bottom: 1.5rem;
 }
 
 .hero-title {
-font-size: clamp(3rem, 10vw, 7rem);
-font-weight: 900;
-line-height: 1;
-letter-spacing: .06em;
-color: var(--white);
-opacity: 0;
-animation: fadeUp .6s .4s forwards;
+    font-size: clamp(2.8rem, 10vw, 7rem);
+    font-weight: 900;
+    color: var(--white);
+    text-shadow: 0 0 35px rgba(0,255,135,.1);
 }
 
-.hero-title .accent { color: var(--green); }
+.hero-title span {
+    color: var(--green);
+}
 
 .hero-tagline {
-font-family: 'Orbitron', monospace;
-font-size: clamp(.85rem, 2.2vw, 1.2rem);
-font-weight: 400;
-letter-spacing: .15em;
-color: var(--muted);
-margin: 1.2rem 0 2.5rem;
-opacity: 0;
-animation: fadeUp .6s .6s forwards;
+    font-family: 'Orbitron', monospace;
+    font-size: clamp(.8rem, 2vw, 1.15rem);
+    letter-spacing: .13em;
+    color: var(--green);
+    margin-top: 1.5rem;
 }
 
-.hero-tagline .hl { color: var(--ice); }
+.hero-mission {
+    max-width: 750px;
+    margin: 1.5rem auto;
+    font-size: clamp(1.2rem, 3vw, 2rem);
+    font-weight: 600;
+    line-height: 1.5;
+}
 
 .hero-sub {
-font-size: clamp(.9rem, 1.8vw, 1rem);
-color: var(--muted);
-max-width: 600px;
-margin: 0 auto 3rem;
-font-weight: 300;
-opacity: 0;
-animation: fadeUp .6s .7s forwards;
+    max-width: 650px;
+    margin: 0 auto 2rem;
+    color: var(--muted);
+    font-size: 1rem;
 }
 
+/* ANIMATED CROSSHAIR */
+
+.crosshair {
+    width: 110px;
+    height: 110px;
+    margin: 1.5rem auto;
+    position: relative;
+}
+
+.crosshair svg {
+    width: 100%;
+    height: 100%;
+    overflow: visible;
+}
+
+.crosshair-ring {
+    transform-origin: 50px 50px;
+    animation: rotate 18s linear infinite;
+}
+
+.crosshair-dot {
+    animation: pulse 2s infinite;
+}
+
+@keyframes rotate {
+    to { transform: rotate(360deg); }
+}
+
+@keyframes pulse {
+    0%,100% { opacity: 1; }
+    50% { opacity: .35; }
+}
+
+/* BUTTONS */
+
 .btn-row {
-display: flex; gap: 1rem; justify-content: center; flex-wrap: wrap;
-opacity: 0;
-animation: fadeUp .6s .9s forwards;
+    display: flex;
+    justify-content: center;
+    flex-wrap: wrap;
+    gap: 1rem;
 }
 
 .btn {
-display: inline-flex; align-items: center; gap: .5rem;
-padding: .85rem 2rem;
-font-family: 'Orbitron', monospace;
-font-size: .72rem;
-font-weight: 700;
-letter-spacing: .12em;
-text-transform: uppercase;
-text-decoration: none;
-border-radius: 2px;
-transition: all .2s;
-cursor: pointer;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: .6rem;
+    padding: 1rem 1.8rem;
+    font-family: 'Orbitron', monospace;
+    font-size: .7rem;
+    font-weight: 700;
+    letter-spacing: .1em;
+    text-transform: uppercase;
+    border: 1px solid var(--border);
+    transition: all .25s;
 }
 
 .btn-primary {
-background: var(--green);
-color: var(--void);
-border: 2px solid var(--green);
+    background: var(--green);
+    border-color: var(--green);
+    color: var(--void);
 }
 
 .btn-primary:hover {
-background: transparent;
-color: var(--green);
-box-shadow: 0 0 20px var(--green-glow);
+    background: transparent;
+    color: var(--green);
+    box-shadow: 0 0 25px var(--green-glow);
 }
 
 .btn-outline {
-background: transparent;
-color: var(--ice);
-border: 2px solid var(--border);
+    background: transparent;
+    color: var(--ice);
 }
 
 .btn-outline:hover {
-border-color: var(--green);
-color: var(--green);
+    border-color: var(--green);
+    color: var(--green);
+    box-shadow: 0 0 20px var(--green-glow);
 }
 
 .hero-status {
-position: absolute; bottom: 2rem; left: 50%; transform: translateX(-50%);
-display: flex; align-items: center; gap: .6rem;
-font-family: 'Orbitron', monospace;
-font-size: .6rem;
-letter-spacing: .15em;
-color: var(--green);
-opacity: .7;
-animation: fadeUp .6s 1.2s forwards, pulse 2s 1.2s infinite;
+    margin-top: 2.5rem;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: .6rem;
+    font-family: 'Orbitron', monospace;
+    font-size: .6rem;
+    letter-spacing: .18em;
+    color: var(--green);
 }
 
-.hero-status::before {
-content: '';
-display: block; width: 6px; height: 6px;
-background: var(--green);
-border-radius: 50%;
-box-shadow: 0 0 8px var(--green);
-animation: blink 1.4s infinite;
+.status-dot {
+    display: inline-block;
+    width: 7px;
+    height: 7px;
+    border-radius: 50%;
+    background: var(--green);
+    box-shadow: 0 0 10px var(--green);
+    animation: pulse 1.8s infinite;
 }
 
-@keyframes blink { 0%,100%{opacity:1} 50%{opacity:.2} }
+/* STATISTICS */
 
-@keyframes fadeUp {
-from { opacity:0; transform: translateY(20px); }
-to   { opacity:1; transform: translateY(0); }
+.stats-bar {
+    border-top: 1px solid var(--border);
+    border-bottom: 1px solid var(--border);
+    background: var(--deep);
 }
 
-/* ── SECTION BASE ────────────────────────────────────────── */
-section { padding: clamp(4rem, 8vw, 7rem) clamp(1.5rem, 5vw, 4rem); }
-
-.section-label {
-font-family: 'Orbitron', monospace;
-font-size: .6rem;
-font-weight: 700;
-letter-spacing: .3em;
-color: var(--green);
-text-transform: uppercase;
-margin-bottom: .75rem;
+.stats-grid {
+    max-width: 1100px;
+    margin: auto;
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
 }
 
-.section-title {
-font-size: clamp(1.6rem, 4vw, 2.6rem);
-font-weight: 900;
-color: var(--white);
-margin-bottom: 1.5rem;
-line-height: 1.1;
+.stat {
+    padding: 2.5rem 1rem;
+    text-align: center;
+    border-right: 1px solid var(--border);
 }
 
-.section-divider {
-width: 48px; height: 3px;
-background: var(--green);
-margin: 0 0 2rem;
+.stat:last-child {
+    border-right: none;
 }
 
-.container { max-width: 1100px; margin: 0 auto; }
-
-/* ── FEATURED VIDEO ──────────────────────────────────────── */
-#video {
-background: var(--deep);
-border-top: 1px solid var(--border);
-border-bottom: 1px solid var(--border);
-}
-
-.video-wrap {
-text-align: center;
-}
-
-.video-frame-outer {
-position: relative;
-max-width: 860px;
-margin: 0 auto;
-}
-
-.video-corner {
-position: absolute;
-width: 20px; height: 20px;
-z-index: 2;
-}
-
-.video-corner.tl { top: -2px; left: -2px; border-top: 2px solid var(--green); border-left: 2px solid var(--green); }
-.video-corner.tr { top: -2px; right: -2px; border-top: 2px solid var(--green); border-right: 2px solid var(--green); }
-.video-corner.bl { bottom: -2px; left: -2px; border-bottom: 2px solid var(--green); border-left: 2px solid var(--green); }
-.video-corner.br { bottom: -2px; right: -2px; border-bottom: 2px solid var(--green); border-right: 2px solid var(--green); }
-
-.video-embed {
-position: relative;
-width: 100%;
-padding-bottom: 56.25%;
-background: var(--void);
-border: 1px solid var(--border);
-}
-
-.video-embed iframe {
-position: absolute; inset: 0;
-width: 100%; height: 100%;
-border: none;
-}
-
-.video-placeholder {
-position: absolute; inset: 0;
-display: flex; flex-direction: column; align-items: center; justify-content: center;
-gap: 1rem;
-color: var(--muted);
-}
-
-.video-placeholder .play-icon {
-width: 56px; height: 56px;
-border: 2px solid var(--green);
-border-radius: 50%;
-display: flex; align-items: center; justify-content: center;
-}
-
-.video-placeholder .play-icon::after {
-content: '';
-display: block;
-width: 0; height: 0;
-border-style: solid;
-border-width: 10px 0 10px 18px;
-border-color: transparent transparent transparent var(--green);
-margin-left: 4px;
-}
-
-.video-placeholder p {
-font-family: 'Orbitron', monospace;
-font-size: .7rem;
-letter-spacing: .15em;
-color: var(--muted);
-}
-
-.video-cta { margin-top: 2rem; }
-
-/* ── ABOUT ───────────────────────────────────────────────── */
-#about {
-background: var(--void);
-}
-
-.about-grid {
-display: grid;
-grid-template-columns: 1fr 1fr;
-gap: 4rem;
-align-items: center;
-}
-
-.about-text p {
-color: var(--muted);
-margin-bottom: 1.2rem;
-font-weight: 300;
-font-size: 1.02rem;
-line-height: 1.75;
-}
-
-.about-text p strong { color: var(--ice); font-weight: 600; }
-
-.about-stats {
-display: grid; grid-template-columns: 1fr 1fr; gap: 1px;
-background: var(--border);
-border: 1px solid var(--border);
-}
-
-.stat-cell {
-background: var(--panel);
-padding: 2rem 1.5rem;
-text-align: center;
-}
-
-.stat-val {
-font-family: 'Orbitron', monospace;
-font-size: 2rem;
-font-weight: 900;
-color: var(--green);
-line-height: 1;
-margin-bottom: .5rem;
+.stat-value {
+    font-family: 'Orbitron', monospace;
+    font-size: clamp(1.5rem, 5vw, 3rem);
+    font-weight: 900;
+    color: var(--green);
+    text-shadow: 0 0 20px var(--green-glow);
 }
 
 .stat-label {
-font-size: .72rem;
-font-weight: 500;
-color: var(--muted);
-letter-spacing: .08em;
-text-transform: uppercase;
+    font-size: .7rem;
+    letter-spacing: .12em;
+    text-transform: uppercase;
+    color: var(--muted);
+    margin-top: .5rem;
 }
 
-/* ── RECRUITMENT ─────────────────────────────────────────── */
-#recruitment {
-background: var(--deep);
-border-top: 1px solid var(--border);
-border-bottom: 1px solid var(--border);
+/* SECTIONS */
+
+section {
+    padding: clamp(4rem, 8vw, 7rem) clamp(1.5rem, 5vw, 4rem);
 }
 
-.recruitment-grid {
-display: grid;
-grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
-gap: 1.5rem;
-margin: 2.5rem 0;
+.container {
+    max-width: 1100px;
+    margin: 0 auto;
 }
 
-.req-card {
-background: var(--panel);
-border: 1px solid var(--border);
-border-radius: 2px;
-padding: 2rem;
-position: relative;
-overflow: hidden;
+.section-label {
+    font-family: 'Orbitron', monospace;
+    font-size: .65rem;
+    font-weight: 700;
+    letter-spacing: .22em;
+    color: var(--green);
+    text-transform: uppercase;
+    margin-bottom: 1rem;
 }
 
-.req-card::before {
-content: '';
-position: absolute; top: 0; left: 0; right: 0;
-height: 2px;
+.section-title {
+    font-size: clamp(1.6rem, 4vw, 2.7rem);
+    font-weight: 900;
+    color: var(--white);
+    margin-bottom: 1.25rem;
 }
 
-.req-card.green::before { background: var(--green); }
-.req-card.neutral::before { background: var(--muted); }
-.req-card.red::before { background: #ff2d2d; }
-
-.req-card h3 {
-font-size: .7rem;
-font-weight: 700;
-letter-spacing: .2em;
-margin-bottom: 1.25rem;
-text-transform: uppercase;
+.section-divider {
+    width: 50px;
+    height: 3px;
+    background: var(--green);
+    margin-bottom: 2rem;
+    box-shadow: 0 0 12px var(--green-glow);
 }
 
-.req-card.green h3 { color: var(--green); }
-.req-card.neutral h3 { color: var(--muted); }
-.req-card.red h3 { color: #ff2d2d; }
-
-.req-list {
-list-style: none;
-display: flex;
-flex-direction: column;
-gap: .7rem;
+.center {
+    text-align: center;
 }
 
-.req-list li {
-display: flex; align-items: flex-start; gap: .6rem;
-font-size: .9rem;
-color: var(--muted);
-line-height: 1.45;
+.center .section-divider {
+    margin-left: auto;
+    margin-right: auto;
 }
 
-.req-list li::before {
-content: '//';
-font-family: 'Orbitron', monospace;
-font-size: .6rem;
-flex-shrink: 0;
-margin-top: .15rem;
+/* FEATURED VIDEO */
+
+#video {
+    background: var(--void);
 }
 
-.req-card.green  .req-list li::before { color: var(--green); }
-.req-card.neutral .req-list li::before { color: var(--muted); }
-.req-card.red     .req-list li::before { color: #ff2d2d; }
-
-.recruitment-cta {
-text-align: center;
-margin-top: 3rem;
+.video-frame {
+    position: relative;
+    max-width: 950px;
+    margin: 2.5rem auto;
+    padding: 7px;
+    border: 1px solid var(--border);
+    box-shadow: 0 0 40px rgba(0,255,135,.06);
 }
 
-.recruitment-note {
-font-size: .85rem;
-color: var(--muted);
-margin-top: 1rem;
+.video-frame::before,
+.video-frame::after {
+    content: '';
+    position: absolute;
+    width: 24px;
+    height: 24px;
+    pointer-events: none;
 }
 
-/* ── SOCIALS ─────────────────────────────────────────────── */
+.video-frame::before {
+    top: -2px;
+    left: -2px;
+    border-top: 2px solid var(--green);
+    border-left: 2px solid var(--green);
+}
+
+.video-frame::after {
+    bottom: -2px;
+    right: -2px;
+    border-bottom: 2px solid var(--green);
+    border-right: 2px solid var(--green);
+}
+
+.video-embed {
+    position: relative;
+    aspect-ratio: 16 / 9;
+    background: var(--deep);
+}
+
+.video-embed iframe {
+    width: 100%;
+    height: 100%;
+    position: absolute;
+    inset: 0;
+    border: none;
+}
+
+.video-note {
+    color: var(--muted);
+    font-size: .85rem;
+    margin-bottom: 1.5rem;
+}
+
+.video-note a {
+    color: var(--green);
+}
+
+/* MISSION */
+
+#mission {
+    background: var(--deep);
+    border-top: 1px solid var(--border);
+    border-bottom: 1px solid var(--border);
+}
+
+.mission-grid {
+    display: grid;
+    grid-template-columns: 1.2fr 1fr;
+    gap: 4rem;
+    align-items: center;
+}
+
+.mission-text p {
+    color: var(--muted);
+    margin-bottom: 1.4rem;
+    font-size: 1.02rem;
+}
+
+.mission-text strong {
+    color: var(--ice);
+}
+
+.mission-text .highlight {
+    color: var(--green);
+    font-weight: 600;
+}
+
+.record-card {
+    background: var(--panel);
+    border: 1px solid var(--border);
+    border-top: 2px solid var(--green);
+    padding: 3rem 1.5rem;
+    text-align: center;
+    position: relative;
+    overflow: hidden;
+}
+
+.record-card::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: radial-gradient(
+        ellipse at center,
+        rgba(0,255,135,.07),
+        transparent 70%
+    );
+    pointer-events: none;
+}
+
+.record-icon {
+    font-size: 3rem;
+    color: var(--green);
+    line-height: 1;
+}
+
+.record-distance {
+    font-family: 'Orbitron', monospace;
+    font-size: clamp(3rem, 8vw, 5rem);
+    font-weight: 900;
+    color: var(--green);
+    line-height: 1.2;
+    margin: 1rem 0;
+    text-shadow: 0 0 30px var(--green-glow);
+}
+
+.record-title {
+    font-family: 'Orbitron', monospace;
+    font-size: .9rem;
+    font-weight: 700;
+    letter-spacing: .15em;
+}
+
+.record-map {
+    color: var(--muted);
+    font-size: .8rem;
+    letter-spacing: .12em;
+    margin-top: .8rem;
+}
+
+.record-status {
+    color: var(--green);
+    font-family: 'Orbitron', monospace;
+    font-size: .6rem;
+    letter-spacing: .12em;
+    margin-top: 2rem;
+}
+
+/* SOCIAL PLATFORMS */
+
 #socials {
-background: var(--void);
+    background: var(--void);
 }
 
-.socials-grid {
-display: grid;
-grid-template-columns: repeat(auto-fit, minmax(160px, 1fr));
-gap: 1px;
-background: var(--border);
-border: 1px solid var(--border);
-margin-top: 2.5rem;
+.social-intro {
+    color: var(--muted);
+    max-width: 600px;
+    margin: 0 auto 2.5rem;
+}
+
+.social-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 1rem;
 }
 
 .social-card {
-background: var(--panel);
-padding: 2rem 1rem;
-text-align: center;
-text-decoration: none;
-color: var(--muted);
-transition: all .2s;
-display: flex; flex-direction: column; align-items: center; gap: .75rem;
+    --platform: var(--green);
+    position: relative;
+    background: var(--panel);
+    border: 1px solid var(--border);
+    padding: 2.5rem 1rem;
+    text-align: center;
+    transition: all .25s;
+    overflow: hidden;
+}
+
+.social-card::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 2px;
+    background: var(--platform);
 }
 
 .social-card:hover {
-background: var(--circuit);
-color: var(--green);
+    border-color: var(--platform);
+    transform: translateY(-5px);
+    box-shadow: 0 8px 30px rgba(0,0,0,.3);
 }
 
-.social-card:hover .social-icon { color: var(--green); }
-
 .social-icon {
-font-size: 1.6rem;
-line-height: 1;
-transition: color .2s;
+    width: 40px;
+    height: 40px;
+    margin: 0 auto 1rem;
+    color: var(--platform);
+}
+
+.social-icon svg {
+    width: 100%;
+    height: 100%;
+    fill: currentColor;
 }
 
 .social-name {
-font-family: 'Orbitron', monospace;
-font-size: .6rem;
-font-weight: 700;
-letter-spacing: .15em;
-text-transform: uppercase;
+    font-family: 'Orbitron', monospace;
+    font-size: .9rem;
+    font-weight: 700;
+    color: var(--platform);
+    letter-spacing: .1em;
+}
+
+.social-description {
+    font-size: .8rem;
+    color: var(--muted);
+    margin-top: .6rem;
 }
 
 .social-handle {
-font-size: .75rem;
-color: var(--muted);
+    font-size: .7rem;
+    color: var(--ice);
+    margin-top: .5rem;
 }
 
-/* ── STORE ───────────────────────────────────────────────── */
+.twitch { --platform: #a970ff; }
+.kick { --platform: #53fc18; }
+.youtube { --platform: #ff4040; }
+.tiktok { --platform: #ffffff; }
+.discord { --platform: #8792ff; }
+.twitter { --platform: #ffffff; }
+
+/* STORE */
+
 #store {
-background: var(--deep);
-border-top: 1px solid var(--border);
+    position: relative;
+    background: var(--deep);
+    border-top: 1px solid var(--border);
+    overflow: hidden;
 }
 
-.store-inner {
-max-width: 600px;
-text-align: center;
-margin: 0 auto;
+.store-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 4rem;
+    align-items: center;
 }
 
-.store-badge {
-display: inline-block;
-background: var(--circuit);
-border: 1px solid var(--border);
-font-family: 'Orbitron', monospace;
-font-size: .6rem;
-font-weight: 700;
-letter-spacing: .2em;
-color: var(--green);
-padding: .4rem 1rem;
-margin-bottom: 2rem;
-border-radius: 2px;
+.store-art {
+    position: relative;
+    background: var(--panel);
+    border: 1px solid var(--border);
+    padding: 3rem 2rem;
+    text-align: center;
+    min-height: 300px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    background-image:
+        linear-gradient(rgba(0,255,135,.035) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(0,255,135,.035) 1px, transparent 1px);
+    background-size: 25px 25px;
 }
 
-.store-inner p {
-color: var(--muted);
-margin-bottom: 2rem;
-font-size: 1rem;
+.store-art img {
+    max-width: 180px;
+    max-height: 180px;
+    width: 100%;
+    object-fit: contain;
+    filter: drop-shadow(0 0 25px var(--green-glow));
 }
 
-/* ── FOOTER ──────────────────────────────────────────────── */
+.store-art-label {
+    font-family: 'Orbitron', monospace;
+    font-size: .7rem;
+    color: var(--green);
+    letter-spacing: .2em;
+    margin-top: 1.5rem;
+}
+
+.store-text p {
+    color: var(--muted);
+    margin-bottom: 1.5rem;
+}
+
+.store-domain {
+    font-family: 'Orbitron', monospace;
+    font-size: .7rem;
+    color: var(--green);
+    letter-spacing: .12em;
+    margin-top: 1.5rem;
+}
+
+/* FOOTER */
+
 footer {
-background: var(--void);
-border-top: 1px solid var(--border);
-padding: 3rem clamp(1.5rem, 5vw, 4rem);
-}
-
-.footer-inner {
-max-width: 1100px;
-margin: 0 auto;
-display: flex;
-align-items: center;
-justify-content: space-between;
-flex-wrap: wrap;
-gap: 1.5rem;
+    background: var(--void);
+    border-top: 1px solid var(--border);
+    padding: 3rem 1.5rem;
+    text-align: center;
 }
 
 .footer-logo {
-font-family: 'Orbitron', monospace;
-font-weight: 900;
-font-size: 1rem;
-color: var(--green);
-letter-spacing: .1em;
+    font-family: 'Orbitron', monospace;
+    font-size: clamp(1.2rem, 4vw, 1.8rem);
+    font-weight: 900;
+    color: var(--green);
+    letter-spacing: .1em;
 }
 
-.footer-logo span { color: var(--muted); }
-
 .footer-mission {
-font-family: 'Orbitron', monospace;
-font-size: .6rem;
-font-weight: 600;
-letter-spacing: .15em;
-color: var(--muted);
-text-align: center;
+    font-family: 'Orbitron', monospace;
+    font-size: .7rem;
+    letter-spacing: .15em;
+    margin: 1rem 0;
+}
+
+.footer-access {
+    color: var(--green);
+    font-family: 'Orbitron', monospace;
+    font-size: .6rem;
+    letter-spacing: .2em;
+    margin-bottom: 1.5rem;
 }
 
 .footer-copy {
-font-size: .75rem;
-color: var(--muted);
-text-align: right;
+    color: var(--muted);
+    font-size: .75rem;
 }
 
-/* ── SCROLL REVEAL ───────────────────────────────────────── */
+.footer-links {
+    display: flex;
+    justify-content: center;
+    flex-wrap: wrap;
+    gap: 1.5rem;
+    margin: 1.5rem 0;
+    font-size: .75rem;
+    color: var(--muted);
+}
+
+.footer-links a:hover {
+    color: var(--green);
+}
+
+/* SCROLL ANIMATIONS */
+
 .reveal {
-opacity: 0;
-transform: translateY(28px);
-transition: opacity .65s ease, transform .65s ease;
+    transition: opacity .7s ease, transform .7s ease;
 }
 
-.reveal.visible {
-opacity: 1;
-transform: translateY(0);
+.animations-ready .reveal {
+    opacity: 0;
+    transform: translateY(25px);
 }
 
-/* ── RESPONSIVE ──────────────────────────────────────────── */
-@media (max-width: 768px) {
-.nav-links { display: none; }
-.nav-links.open {
-display: flex; flex-direction: column;
-position: fixed; top: 68px; left: 0; right: 0;
-background: rgba(5,10,15,.97);
-padding: 1.5rem 2rem 2rem;
-gap: 1.2rem;
-border-bottom: 1px solid var(--border);
+.animations-ready .reveal.visible {
+    opacity: 1;
+    transform: translateY(0);
 }
-.nav-mobile-toggle { display: flex; }
 
-.about-grid { grid-template-columns: 1fr; gap: 2.5rem; }
-.about-stats { grid-template-columns: 1fr 1fr; }
+/* MOBILE RESPONSIVE */
 
-.footer-inner { flex-direction: column; text-align: center; }
-.footer-copy { text-align: center; }
-.footer-mission { order: -1; }
+@media (max-width: 850px) {
+
+    .mobile-toggle {
+        display: flex;
+    }
+
+    .nav-links {
+        display: none;
+        position: fixed;
+        top: 74px;
+        left: 0;
+        right: 0;
+        flex-direction: column;
+        align-items: stretch;
+        gap: 0;
+        padding: 1rem 1.5rem;
+        background: var(--void);
+        border-bottom: 1px solid var(--border);
+    }
+
+    .nav-links.open {
+        display: flex;
+    }
+
+    .nav-links a {
+        display: block;
+        padding: 1rem;
+    }
+
+    .nav-links .nav-store {
+        margin: .5rem 0;
+        text-align: center;
+    }
+
+    .mission-grid,
+    .store-grid {
+        grid-template-columns: 1fr;
+        gap: 2.5rem;
+    }
+
+    .social-grid {
+        grid-template-columns: repeat(2, 1fr);
+    }
+
+    .store-text {
+        text-align: center;
+    }
+
+    .store-text .section-divider {
+        margin-left: auto;
+        margin-right: auto;
+    }
 }
 
 @media (max-width: 480px) {
-.btn-row { flex-direction: column; align-items: center; }
-.btn { width: 100%; max-width: 280px; justify-content: center; }
+
+    .nav-brand {
+        font-size: .7rem;
+    }
+
+    .nav-logo img {
+        height: 36px;
+    }
+
+    .hero-title {
+        font-size: clamp(2.5rem, 12vw, 4rem);
+    }
+
+    .hero-tagline {
+        letter-spacing: .07em;
+    }
+
+    .hero-status {
+        font-size: .5rem;
+    }
+
+    .corner {
+        width: 35px;
+        height: 35px;
+    }
+
+    .corner.tl,
+    .corner.bl {
+        left: 12px;
+    }
+
+    .corner.tr,
+    .corner.br {
+        right: 12px;
+    }
+
+    .stat {
+        padding: 1.5rem .4rem;
+    }
+
+    .stat-label {
+        font-size: .52rem;
+        letter-spacing: .04em;
+    }
+
+    .btn-row {
+        flex-direction: column;
+        align-items: center;
+    }
+
+    .btn {
+        width: 100%;
+        max-width: 320px;
+    }
+
+    .social-card {
+        padding: 1.8rem .6rem;
+    }
+
+    .social-name {
+        font-size: .75rem;
+    }
+
+    .social-description {
+        font-size: .7rem;
+    }
+
+    .store-art {
+        min-height: 240px;
+    }
 }
+
+@media (prefers-reduced-motion: reduce) {
+
+    html {
+        scroll-behavior: auto;
+    }
+
+    *, *::before, *::after {
+        animation: none !important;
+        transition: none !important;
+    }
+
+    .animations-ready .reveal {
+        opacity: 1;
+        transform: none;
+    }
+}
+
 </style>
 </head>
+
 <body>
 
-<!-- ── NAV ───────────────────────────────────────────────── -->
+<!-- =====================================================
+     NAVIGATION
+     ===================================================== -->
+
 <nav>
-<a href="#hero" class="nav-logo">
-  <img src="logo.png" alt="ROOT ACCESS" />
-</a>
-<ul class="nav-links" id="navLinks">
-<li><a href="#about">About</a></li>
-<li><a href="#recruitment">Recruitment</a></li>
-<li><a href="#video">Videos</a></li>
-<li><a href="#socials">Socials</a></li>
-<li><a href="#recruitment" class="nav-cta">Join the Team</a></li>
-</ul>
-<button class="nav-mobile-toggle" id="mobileToggle" aria-label="Toggle menu">
-<span></span><span></span><span></span>
-</button>
+
+    <a href="#hero" class="nav-logo">
+        <img src="logo.png" alt="ROOT ACCESS logo" />
+        <div class="nav-brand">
+            <span>ROOT</span> ACCESS
+        </div>
+    </a>
+
+    <ul class="nav-links" id="navLinks">
+        <li><a href="#hero">Home</a></li>
+        <li><a href="#mission">The Mission</a></li>
+        <li><a href="#video">Videos</a></li>
+        <li><a href="#socials">Connect</a></li>
+        <li>
+            <a href="#store" class="nav-store">
+                Store
+            </a>
+        </li>
+    </ul>
+
+    <button
+        class="mobile-toggle"
+        id="mobileToggle"
+        aria-label="Toggle navigation menu"
+        aria-controls="navLinks"
+        aria-expanded="false">
+        <span></span>
+        <span></span>
+        <span></span>
+    </button>
+
 </nav>
 
-<!-- ── HERO ──────────────────────────────────────────────── -->
+<main>
+
+<!-- =====================================================
+     HERO
+     ===================================================== -->
+
 <section id="hero">
-<div class="hero-grid"></div>
-<div class="hero-vignette"></div>
-<div class="hero-corner tl"></div>
-<div class="hero-corner tr"></div>
-<div class="hero-corner bl"></div>
-<div class="hero-corner br"></div>
 
-<div class="hero-inner">
-<p class="hero-eyebrow">Delta Force Mobile — Attack &amp; Defend</p>
-<h1 class="hero-title"><span class="accent">ROOT</span> ACCESS</h1>
-<p class="hero-tagline"><span class="hl">Access Granted.</span> Objective Secured.</p>
-<p class="hero-sub">
-A competitive Delta Force Mobile Attack &amp; Defend team founded by Nomad.
-We are building a serious, team-first roster for future tournaments, qualifiers,
-and community competition.
-</p>
-<div class="btn-row">
-<!-- ↓ UPDATE: Replace # with your Discord invite link -->
-<a href="https://discord.gg/Y8rEhMYgBG;" class="btn btn-primary" target="_blank" rel="noopener">
-&#9670;&nbsp; Join the Discord
-</a>
-<!-- ↓ UPDATE: Replace # with your YouTube channel link -->
-<a href="https://youtube.com/@theitnomad" class="btn btn-outline" target="_blank" rel="noopener">
-▶&nbsp; Watch on YouTube
-</a>
-</div>
-</div>
+    <div class="hero-grid"></div>
+    <div class="hero-vignette"></div>
 
-<div class="hero-status">ROSTER OPEN — RECRUITING NOW</div>
+    <div class="corner tl"></div>
+    <div class="corner tr"></div>
+    <div class="corner bl"></div>
+    <div class="corner br"></div>
+
+    <div class="hero-inner">
+
+        <p class="eyebrow">
+            Gaming &times; Information Technology
+        </p>
+
+        <h1 class="hero-title">
+            IT <span>NÖMÄD</span>
+        </h1>
+
+        <p class="hero-tagline">
+            25 Years In IT. One Mission.
+        </p>
+
+        <h2 class="hero-mission">
+            Become The Best Sniper In Delta Force Mobile.
+        </h2>
+
+        <div class="crosshair" aria-hidden="true">
+
+            <svg viewBox="0 0 100 100">
+
+                <circle
+                    cx="50" cy="50" r="38"
+                    fill="none"
+                    stroke="#00FF87"
+                    stroke-width=".6"
+                    opacity=".4" />
+
+                <circle
+                    cx="50" cy="50" r="27"
+                    fill="none"
+                    stroke="#00FF87"
+                    stroke-width=".8"
+                    opacity=".6" />
+
+                <circle
+                    class="crosshair-ring"
+                    cx="50" cy="50" r="43"
+                    fill="none"
+                    stroke="#00FF87"
+                    stroke-width="1.5"
+                    stroke-dasharray="20 12 5 12"
+                    opacity=".7" />
+
+                <path
+                    d="M50 0 V39
+                       M50 61 V100
+                       M0 50 H39
+                       M61 50 H100"
+                    stroke="#00FF87"
+                    stroke-width="1.2"
+                    fill="none" />
+
+                <circle
+                    class="crosshair-dot"
+                    cx="50" cy="50" r="2.5"
+                    fill="#00FF87" />
+
+            </svg>
+
+        </div>
+
+        <p class="hero-sub">
+            Come for the headshots. Stay for the knowledge.
+            Return for the journey.
+        </p>
+
+        <div class="btn-row">
+
+            <a href="#video" class="btn btn-primary">
+                &#9654; Watch Gameplay
+            </a>
+
+            <a href="#store" class="btn btn-outline">
+                Official Store
+            </a>
+
+        </div>
+
+        <div class="hero-status">
+            <span class="status-dot"></span>
+            ACCESS GRANTED — MISSION ACTIVE
+        </div>
+
+    </div>
+
 </section>
 
-<!-- ── FEATURED VIDEO ─────────────────────────────────────── -->
+<!-- =====================================================
+     STATISTICS
+     ===================================================== -->
+
+<div class="stats-bar">
+
+    <div class="stats-grid">
+
+        <div class="stat">
+            <div class="stat-value">25</div>
+            <div class="stat-label">Years In IT</div>
+        </div>
+
+        <div class="stat">
+            <div class="stat-value">688m</div>
+            <div class="stat-label">Personal Best</div>
+        </div>
+
+        <div class="stat">
+            <div class="stat-value">01</div>
+            <div class="stat-label">Mission</div>
+        </div>
+
+    </div>
+
+</div>
+
+<!-- =====================================================
+     FEATURED VIDEO
+     ===================================================== -->
+
 <section id="video">
-<div class="container">
-<div class="video-wrap reveal">
-<p class="section-label" style="text-align:center">ROOT ACCESS</p>
-<h2 class="section-title" style="text-align:center">Featured Gameplay</h2>
-<div style="width:48px;height:3px;background:var(--green);margin:0 auto 2.5rem;"></div>
 
-<div class="video-frame-outer">
-<div class="video-corner tl"></div>
-<div class="video-corner tr"></div>
-<div class="video-corner bl"></div>
-<div class="video-corner br"></div>
+    <div class="container center reveal">
 
-<div class="video-embed" id="videoEmbed">
-<!-- The placeholder is shown until you add a real YouTube ID -->
-<div class="video-placeholder" id="videoPlaceholder">
-<div class="play-icon"></div>
-<p>UPDATE VIDEO ID IN HTML TO EMBED</p>
-</div>
-</div>
-</div>
+        <p class="section-label">
+            // 01 — Featured Gameplay
+        </p>
 
-<div class="video-cta" style="text-align:center">
-<!-- ↓ UPDATE: Replace PLACEHOLDER with your YouTube channel URL -->
-<a href="https://youtube.com/@theitnomad" class="btn btn-outline" target="_blank" rel="noopener">
-▶&nbsp; Visit Nomad on YouTube
-</a>
-</div>
-</div>
-</div>
+        <h2 class="section-title">
+            DEADLY PRECISION
+        </h2>
+
+        <div class="section-divider"></div>
+
+        <div class="video-frame">
+
+            <div class="video-embed">
+
+                <iframe
+                    src="https://www.youtube-nocookie.com/embed/t7HfSGvzpqs?rel=0"
+                    title="IT NÖMÄD Featured Gameplay"
+                    loading="lazy"
+                    referrerpolicy="strict-origin-when-cross-origin"
+                    allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
+                    allowfullscreen>
+                </iframe>
+
+            </div>
+
+        </div>
+
+        <p class="video-note">
+            Having trouble playing the video?
+            <a
+                href="https://youtu.be/t7HfSGvzpqs"
+                target="_blank"
+                rel="noopener noreferrer">
+                Watch directly on YouTube.
+            </a>
+        </p>
+
+        <a
+            href="https://youtube.com/@theitnomad"
+            class="btn btn-outline"
+            target="_blank"
+            rel="noopener noreferrer">
+            &#9654; More Videos On YouTube
+        </a>
+
+    </div>
+
 </section>
 
-<!-- ── ABOUT ──────────────────────────────────────────────── -->
-<section id="about">
-<div class="container">
-<div class="about-grid">
-<div class="about-text reveal">
-<p class="section-label">Who We Are</p>
-<h2 class="section-title">About ROOT ACCESS</h2>
-<div class="section-divider"></div>
-<p>
-ROOT ACCESS is a new competitive esports project focused on
-<strong>Delta Force Mobile Attack &amp; Defend</strong>. Our goal is to build a
-disciplined, mature, objective-focused team that values communication,
-teamwork, consistency, and improvement.
-</p>
-<p>
-We are <strong>not just chasing kill counts</strong>. We are building a roster
-that plays smart, plays together, and represents the team the right way.
-</p>
-<p style="margin-bottom:0;">
-Founded by <strong style="color:var(--green)">Nomad</strong> — content creator,
-competitive player, and the voice behind THE IT NOMAD on YouTube.
-</p>
-</div>
+<!-- =====================================================
+     THE MISSION
+     ===================================================== -->
 
-<div class="about-stats reveal" style="transition-delay:.15s">
-<div class="stat-cell">
-<div class="stat-val">A&amp;D</div>
-<div class="stat-label">Game Mode Focus</div>
-</div>
-<div class="stat-cell">
-<div class="stat-val">DF</div>
-<div class="stat-label">Delta Force Mobile</div>
-</div>
-<div class="stat-cell">
-<div class="stat-val">0</div>
-<div class="stat-label">Tolerance for Toxicity</div>
-</div>
-<div class="stat-cell">
-<div class="stat-val">∞</div>
-<div class="stat-label">Commitment to the Objective</div>
-</div>
-</div>
-</div>
-</div>
+<section id="mission">
+
+    <div class="container mission-grid">
+
+        <div class="mission-text reveal">
+
+            <p class="section-label">
+                // 02 — The Mission
+            </p>
+
+            <h2 class="section-title">
+                THE MAN BEHIND THE SCOPE
+            </h2>
+
+            <div class="section-divider"></div>
+
+            <p>
+                I'm <strong>IT NÖMÄD</strong>, an IT professional
+                with 25 years of experience in Information Technology
+                and a passion for gaming, precision, problem-solving,
+                and continuous improvement.
+            </p>
+
+            <p>
+                My mission is simple:
+                <strong>
+                    Become the best sniper in Delta Force Mobile.
+                </strong>
+                Every match is an opportunity to learn,
+                adapt, and improve.
+            </p>
+
+            <p>
+                I bring the same analytical mindset I developed
+                throughout my IT career into gaming. Testing,
+                optimizing, learning, and pushing myself to
+                become better with every session.
+            </p>
+
+            <p>
+                Beyond Delta Force Mobile, I also enjoy
+                Call of Duty Mobile and exploring the
+                world of mobile gaming.
+            </p>
+
+            <p class="highlight">
+                Got IT questions or sniping tips? Ask away!
+            </p>
+
+            <a href="#socials" class="btn btn-primary">
+                Follow The Journey
+            </a>
+
+        </div>
+
+        <div class="record-card reveal">
+
+            <div class="record-icon">
+                &#8982;
+            </div>
+
+            <p class="section-label">
+                Personal Sniper Record
+            </p>
+
+            <div class="record-distance">
+                688m
+            </div>
+
+            <div class="record-title">
+                LONG-RANGE HEADSHOT
+            </div>
+
+            <div class="record-map">
+                ASCENSION &bull; DELTA FORCE MOBILE
+            </div>
+
+            <div class="record-status">
+                THE JOURNEY CONTINUES...
+            </div>
+
+        </div>
+
+    </div>
+
 </section>
 
-<!-- ── RECRUITMENT ────────────────────────────────────────── -->
-<section id="recruitment">
-<div class="container">
-<div class="reveal">
-<p class="section-label">Open Roster</p>
-<h2 class="section-title">A&amp;D Roster Recruitment</h2>
-<div class="section-divider"></div>
-<p style="color:var(--muted);max-width:560px;font-size:1rem;">
-We are currently looking for serious Delta Force Mobile Attack &amp; Defend players.
-Read the requirements, apply through Discord, and come ready to compete.
-</p>
-</div>
+<!-- =====================================================
+     SOCIAL PLATFORMS
+     ===================================================== -->
 
-<div class="recruitment-grid">
-<div class="req-card green reveal" style="transition-delay:.05s">
-<h3>Requirements</h3>
-<ul class="req-list">
-<li>Team-first mindset</li>
-<li>Positive attitude and maturity</li>
-<li>Active A&amp;D player</li>
-<li>Microphone required</li>
-<li>Good communication and callouts</li>
-<li>Reliable and consistent</li>
-<li>Willing to learn, improve, and play as a team</li>
-</ul>
-</div>
-
-<div class="req-card neutral reveal" style="transition-delay:.1s">
-<h3>Not Required</h3>
-<ul class="req-list">
-<li>Perfect K/D ratio</li>
-<li>Top leaderboard ranking</li>
-<li>Insane kill counts</li>
-</ul>
-</div>
-
-<div class="req-card red reveal" style="transition-delay:.15s">
-<h3>Zero Tolerance</h3>
-<ul class="req-list">
-<li>Toxic behavior</li>
-<li>Rage quitting</li>
-<li>Cheating or exploiting</li>
-<li>Disrespect toward teammates or the community</li>
-<li>Constant blaming or complaining</li>
-<li>Refusing to play the objective</li>
-</ul>
-</div>
-</div>
-
-<div class="recruitment-cta reveal">
-<!-- ↓ UPDATE: Replace PLACEHOLDER with your Discord invite link -->
-<a href="https://discord.gg/Y8rEhMYgBG" class="btn btn-primary" target="_blank" rel="noopener" style="font-size:.8rem;">
-&#9670;&nbsp; Apply / Join Discord
-</a>
-<p class="recruitment-note">Applications are reviewed in the ROOT ACCESS Discord server.</p>
-</div>
-</div>
-</section>
-
-<!-- ── SOCIALS ────────────────────────────────────────────── -->
 <section id="socials">
-<div class="container">
-<div class="reveal">
-<p class="section-label">Connect</p>
-<h2 class="section-title">Find Us Online</h2>
-<div class="section-divider"></div>
-</div>
 
-<div class="socials-grid reveal" style="transition-delay:.1s">
-<!-- ↓ UPDATE: Replace PLACEHOLDER in each href -->
-<a href="https://youtube.com/@theitnomad" class="social-card" target="_blank" rel="noopener">
-<div class="social-icon">▶</div>
-<div class="social-name">YouTube</div>
-<div class="social-handle">THE IT NOMAD</div>
-</a>
-<a href="https://discord.gg/Y8rEhMYgBG" class="social-card" target="_blank" rel="noopener">
-<div class="social-icon">⌨</div>
-<div class="social-name">Discord</div>
-<div class="social-handle">ROOT ACCESS</div>
-</a>
-<a href="https://tiktok.com/@PLACEHOLDER" class="social-card" target="_blank" rel="noopener">
-<div class="social-icon">◈</div>
-<div class="social-name">TikTok</div>
-<div class="social-handle">@theitnomad</div>
-</a>
-<a href="https://x.com/PLACEHOLDER" class="social-card" target="_blank" rel="noopener">
-<div class="social-icon">✕</div>
-<div class="social-name">X / Twitter</div>
-<div class="social-handle">@theitnomad</div>
-</a>
-<a href="https://rootaccess.shop" class="social-card" target="_blank" rel="noopener">
-<div class="social-icon">◧</div>
-<div class="social-name">Store</div>
-<div class="social-handle">OUR SHOP</div>
-</a>
-</div>
-</div>
+    <div class="container center">
+
+        <div class="reveal">
+
+            <p class="section-label">
+                // 03 — Watch &amp; Connect
+            </p>
+
+            <h2 class="section-title">
+                FOLLOW THE JOURNEY
+            </h2>
+
+            <div class="section-divider"></div>
+
+            <p class="social-intro">
+                Watch the livestreams, catch the highlights,
+                ask your IT questions, and connect with
+                the NÖMÄD community.
+            </p>
+
+        </div>
+
+        <div class="social-grid reveal">
+
+            <!-- TWITCH -->
+
+            <a
+                href="https://twitch.tv/theitnomad"
+                class="social-card twitch"
+                target="_blank"
+                rel="noopener noreferrer">
+
+                <div class="social-icon">
+
+                    <svg viewBox="0 0 24 24" aria-hidden="true">
+                        <path d="M11.571 4.714h1.715v5.143h-1.715zm4.715 0H18v5.143h-1.714zM6 0 1.714 4.286v15.428h5.143V24l4.286-4.286h3.428L22.286 12V0zm14.571 11.143-3.428 3.428h-3.429l-3 3v-3H6.857V1.714h13.714z"/>
+                    </svg>
+
+                </div>
+
+                <div class="social-name">TWITCH</div>
+                <div class="social-description">Livestreams</div>
+                <div class="social-handle">@theitnomad</div>
+
+            </a>
+
+            <!-- KICK -->
+
+            <a
+                href="https://kick.com/theitnomad"
+                class="social-card kick"
+                target="_blank"
+                rel="noopener noreferrer">
+
+                <div class="social-icon">
+
+                    <svg viewBox="0 0 24 24" aria-hidden="true">
+                        <path d="M2 2h7v7h2V7h2V5h2V2h7v7h-3v3h-3v2h3v3h3v5h-7v-3h-2v-2h-2v-2H9v7H2z"/>
+                    </svg>
+
+                </div>
+
+                <div class="social-name">KICK</div>
+                <div class="social-description">Livestreams</div>
+                <div class="social-handle">@theitnomad</div>
+
+            </a>
+
+            <!-- YOUTUBE -->
+
+            <a
+                href="https://youtube.com/@theitnomad"
+                class="social-card youtube"
+                target="_blank"
+                rel="noopener noreferrer">
+
+                <div class="social-icon">
+
+                    <svg viewBox="0 0 24 24" aria-hidden="true">
+                        <path d="M23.5 6.2a3 3 0 0 0-2.1-2.1C19.5 3.6 12 3.6 12 3.6s-7.5 0-9.4.5A3 3 0 0 0 .5 6.2 31 31 0 0 0 0 12a31 31 0 0 0 .5 5.8 3 3 0 0 0 2.1 2.1c1.9.5 9.4.5 9.4.5s7.5 0 9.4-.5a3 3 0 0 0 2.1-2.1A31 31 0 0 0 24 12a31 31 0 0 0-.5-5.8ZM9.6 15.6V8.4l6.3 3.6z"/>
+                    </svg>
+
+                </div>
+
+                <div class="social-name">YOUTUBE</div>
+                <div class="social-description">Gameplay &amp; Videos</div>
+                <div class="social-handle">@theitnomad</div>
+
+            </a>
+
+            <!-- TIKTOK -->
+
+            <a
+                href="https://tiktok.com/@theitnomad"
+                class="social-card tiktok"
+                target="_blank"
+                rel="noopener noreferrer">
+
+                <div class="social-icon">
+
+                    <svg viewBox="0 0 24 24" aria-hidden="true">
+                        <path d="M16.6 0h-4.1v16.4a3.5 3.5 0 1 1-3.5-3.5c.4 0 .7.1 1 .2V8.9a7.6 7.6 0 1 0 6.6 7.5V8a9.8 9.8 0 0 0 5.7 1.8V5.7A5.7 5.7 0 0 1 16.6 0Z"/>
+                    </svg>
+
+                </div>
+
+                <div class="social-name">TIKTOK</div>
+                <div class="social-description">Highlights &amp; Clips</div>
+                <div class="social-handle">@theitnomad</div>
+
+            </a>
+
+            <!-- DISCORD -->
+
+            <a
+                href="https://discord.gg/Y8rEhMYgBG"
+                class="social-card discord"
+                target="_blank"
+                rel="noopener noreferrer">
+
+                <div class="social-icon">
+
+                    <svg viewBox="0 0 24 24" aria-hidden="true">
+                        <path d="M20.3 4.4a19 19 0 0 0-4.7-1.5l-.6 1.2a17.5 17.5 0 0 0-6 0l-.6-1.2a19 19 0 0 0-4.7 1.5C.7 8.8-.1 13.1.3 17.3a19 19 0 0 0 5.8 3l1.2-2a12 12 0 0 1-1.8-.9l.4-.3a13.8 13.8 0 0 0 12.2 0l.4.3a12 12 0 0 1-1.8.9l1.2 2a19 19 0 0 0 5.8-3c.5-4.9-.8-9.1-3.4-12.9ZM8.1 14.7c-1.1 0-2-1-2-2.2s.9-2.2 2-2.2 2 1 2 2.2-.9 2.2-2 2.2Zm7.8 0c-1.1 0-2-1-2-2.2s.9-2.2 2-2.2 2 1 2 2.2-.9 2.2-2 2.2Z"/>
+                    </svg>
+
+                </div>
+
+                <div class="social-name">DISCORD</div>
+                <div class="social-description">Community</div>
+                <div class="social-handle">NOMADS</div>
+
+            </a>
+
+            <!-- X / TWITTER -->
+
+            <a
+                href="https://x.com/theitnomad"
+                class="social-card twitter"
+                target="_blank"
+                rel="noopener noreferrer">
+
+                <div class="social-icon">
+
+                    <svg viewBox="0 0 24 24" aria-hidden="true">
+                        <path d="M18.9 2H22l-6.8 7.8L23.2 22h-6.3L12 14.6 5.5 22H2.4l7.3-8.4L1.8 2h6.5l4.5 6.8ZM17.8 20h1.7L7.4 4H5.5Z"/>
+                    </svg>
+
+                </div>
+
+                <div class="social-name">X / TWITTER</div>
+                <div class="social-description">News &amp; Updates</div>
+                <div class="social-handle">@theitnomad</div>
+
+            </a>
+
+        </div>
+
+    </div>
+
 </section>
 
-<!-- ── STORE ──────────────────────────────────────────────── -->
+<!-- =====================================================
+     OFFICIAL STORE
+     ===================================================== -->
+
 <section id="store">
-<div class="container">
-<div class="store-inner reveal">
-<p class="section-label">Merch</p>
-<h2 class="section-title">ROOT ACCESS SHOP</h2>
-<div style="width:48px;height:3px;background:var(--green);margin:0 auto 2rem;"></div>
-<p>
-Official ROOT ACCESS merch is HERE!. Represent the team. Stay locked in.
-</p>
-<!-- ↓ UPDATE: Replace PLACEHOLDER with your store URL -->
-<a href="https://rootaccess.shop" class="btn btn-outline" target="_blank" rel="noopener">
-◧&nbsp; Visit Store
-</a>
-</div>
-</div>
+
+    <div class="container store-grid">
+
+        <div class="store-art reveal">
+
+            <img src="logo.png" alt="ROOT ACCESS brand logo" />
+
+            <div class="store-art-label">
+                OFFICIAL MERCHANDISE
+            </div>
+
+        </div>
+
+        <div class="store-text reveal">
+
+            <p class="section-label">
+                // 04 — Official Merchandise
+            </p>
+
+            <h2 class="section-title">
+                ROOT ACCESS SHOP
+            </h2>
+
+            <div class="section-divider"></div>
+
+            <h3 style="margin-bottom:1.5rem;">
+                REPRESENT THE JOURNEY.
+            </h3>
+
+            <p>
+                Support the mission. Represent the community.
+                Explore official ROOT ACCESS merchandise
+                and become part of the journey.
+            </p>
+
+            <p>
+                Less noise. More precision.
+                Wherever the mission takes you.
+            </p>
+
+            <a
+                href="https://rootaccess.shop"
+                class="btn btn-primary"
+                target="_blank"
+                rel="noopener noreferrer">
+                Visit Official Store &#8599;
+            </a>
+
+            <div class="store-domain">
+                ROOTACCESS.SHOP
+            </div>
+
+        </div>
+
+    </div>
+
 </section>
 
-<!-- ── FOOTER ─────────────────────────────────────────────── -->
+</main>
+
+<!-- =====================================================
+     FOOTER
+     ===================================================== -->
+
 <footer>
-<div class="footer-inner">
-<div class="footer-logo">ROOT<span> ACCESS</span></div>
-<div class="footer-mission orb" style="font-size:.6rem;letter-spacing:.18em;color:var(--green)">
-MISSION FIRST. TEAM FIRST. EGO LAST.
-</div>
-<div class="footer-copy">
-ROOT ACCESS &copy; 2026<br>
-<span style="color:var(--circuit);">Founded by Nomad</span>
-</div>
-</div>
+
+    <div class="footer-logo">
+        ROOTACCESS.GG
+    </div>
+
+    <div class="footer-mission">
+        LESS NOISE. MORE PRECISION.
+    </div>
+
+    <div class="footer-access">
+        ACCESS GRANTED.
+    </div>
+
+    <div class="footer-links">
+
+        <a href="#hero">Home</a>
+        <a href="#mission">The Mission</a>
+        <a href="#video">Videos</a>
+        <a href="#socials">Connect</a>
+
+        <a
+            href="https://rootaccess.shop"
+            target="_blank"
+            rel="noopener noreferrer">
+            Store
+        </a>
+
+    </div>
+
+    <div class="footer-copy">
+
+        &copy; <span id="year">2026</span> ROOT ACCESS.
+        All rights reserved.
+
+        <br />
+
+        Founded by IT NÖMÄD.
+
+    </div>
+
 </footer>
 
-<!-- ── SCRIPTS ────────────────────────────────────────────── -->
+<!-- =====================================================
+     JAVASCRIPT
+     ===================================================== -->
+
 <script>
-// ── Mobile nav toggle ──────────────────────────────────────
+
+/* MOBILE NAVIGATION */
+
 const toggle = document.getElementById('mobileToggle');
 const navLinks = document.getElementById('navLinks');
 
+function closeMenu() {
+    navLinks.classList.remove('open');
+    toggle.setAttribute('aria-expanded', 'false');
+}
+
 toggle.addEventListener('click', () => {
-navLinks.classList.toggle('open');
+
+    const isOpen = navLinks.classList.toggle('open');
+
+    toggle.setAttribute(
+        'aria-expanded',
+        String(isOpen)
+    );
+
 });
 
 navLinks.querySelectorAll('a').forEach(link => {
-link.addEventListener('click', () => navLinks.classList.remove('open'));
+    link.addEventListener('click', closeMenu);
 });
 
-// ── YouTube embed ──────────────────────────────────────────
-// To embed a video: replace PLACEHOLDER below with your YouTube video ID
-// Example: if your URL is https://youtube.com/watch?v=dQw4w9WgXcQ
-// set VIDEO_ID = 'dQw4w9WgXcQ'
-const VIDEO_ID = 'aePra5aDzd0';
+document.addEventListener('keydown', event => {
+    if (event.key === 'Escape') {
+        closeMenu();
+    }
+});
 
-if (VIDEO_ID && VIDEO_ID !== 'PLACEHOLDER') {
-const embed = document.getElementById('videoEmbed');
-embed.innerHTML = `
-<iframe
-src="https://www.youtube.com/embed/${VIDEO_ID}?rel=0&modestbranding=1"
-title="ROOT ACCESS Featured Gameplay"
-allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
-allowfullscreen>
-</iframe>`;
+document.addEventListener('click', event => {
+    if (!event.target.closest('nav')) {
+        closeMenu();
+    }
+});
+
+/* SCROLL REVEAL ANIMATIONS */
+
+const revealElements = document.querySelectorAll('.reveal');
+
+if (
+    'IntersectionObserver' in window &&
+    !window.matchMedia('(prefers-reduced-motion: reduce)').matches
+) {
+
+    const observer = new IntersectionObserver(entries => {
+
+        entries.forEach(entry => {
+
+            if (entry.isIntersecting) {
+
+                entry.target.classList.add('visible');
+                observer.unobserve(entry.target);
+
+            }
+
+        });
+
+    }, {
+        threshold: 0.08
+    });
+
+    document.body.classList.add('animations-ready');
+
+    revealElements.forEach(element => {
+        observer.observe(element);
+    });
+
 }
 
-// ── Scroll reveal ──────────────────────────────────────────
-const revealEls = document.querySelectorAll('.reveal');
+/* AUTOMATIC COPYRIGHT YEAR */
 
-const observer = new IntersectionObserver((entries) => {
-entries.forEach(e => {
-if (e.isIntersecting) {
-e.target.classList.add('visible');
-observer.unobserve(e.target);
-}
-});
-}, { threshold: 0.12 });
+document.getElementById('year').textContent =
+    new Date().getFullYear();
 
-revealEls.forEach(el => observer.observe(el));
-
-// ── Navbar background on scroll ───────────────────────────
-const nav = document.querySelector('nav');
-window.addEventListener('scroll', () => {
-nav.style.borderBottomColor = window.scrollY > 20
-? 'var(--border)'
-: 'transparent';
-});
 </script>
+
 </body>
 </html>
